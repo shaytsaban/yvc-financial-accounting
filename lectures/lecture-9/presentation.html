@@ -2036,6 +2036,23 @@ document.addEventListener('click',e=>{const b=e.target.closest('.qtog');if(!b)re
    if(!tot)return;const k=(tot-over)/tot;ths.forEach(th=>{th.style.width=Math.floor(parseFloat(th.style.width)*k)+'px';});});};f.__l8=1;window.__fitSheets=f;}
 })();
 
+/* Lesson 9 (2026-12-08): the side box follows the steps in both directions.
+   Going back a step, or returning to a slide whose steps were reset, shows the explanation of the last visible step
+   (or the opening line when no step is visible), so the box never keeps a text of a step that is not on the slide. */
+(function(){
+ const st=document.getElementById('stage');if(!st)return;
+ document.querySelectorAll('.slide').forEach(s=>{const b=s.querySelector('.why8 .wt');if(b&&s.querySelector('.st[data-say]'))b.__d0=b.innerHTML;});
+ const had=(m,c)=>(m.oldValue||'').split(/\s+/).includes(c);
+ const sync=s=>{const b=s.querySelector('.why8 .wt');if(!b||b.__d0===undefined)return;
+  const on=[...s.querySelectorAll('.st[data-say].show')];
+  if(!on.length){if(!s.querySelector('[data-why].cur'))b.innerHTML=b.__d0;return;}
+  const t=on.reduce((a,e)=>(+e.dataset.n>=+a.dataset.n?e:a));if(b.innerHTML!==t.dataset.say)b.innerHTML=t.dataset.say;};
+ new MutationObserver(ms=>{const S=new Set();ms.forEach(m=>{const t=m.target;if(!t.classList)return;
+   if(t.classList.contains('slide')){if(t.classList.contains('on')&&!had(m,'on'))S.add(t);return;}
+   if(t.dataset&&t.dataset.say&&!t.classList.contains('show')&&had(m,'show')){const s=t.closest('.slide');if(s)S.add(s);}});
+  S.forEach(sync);}).observe(st,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+})();
+
 })();
 </script>
 </body>
